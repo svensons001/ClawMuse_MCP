@@ -1,6 +1,6 @@
 # ClawMuse_MCP
 
-A small stdio MCP server that lets an MCP-capable host ask Meta Muse Spark one request at a time.
+ClawMuse exposes Meta Muse Spark as a bounded request/response tool. The package includes a native OpenClaw plugin and a standalone stdio MCP server.
 
 It does **not** connect to the Muse mobile app, import its conversation history, or let Muse initiate messages. The host (for example OpenClaw) remains the orchestrator and decides whether to pass a reply to Soey or another agent.
 
@@ -12,15 +12,55 @@ It does **not** connect to the Muse mobile app, import its conversation history,
 
 Meta documents an OpenAI-compatible Chat Completions endpoint at `https://api.meta.ai/v1/chat/completions`, bearer-token authentication, and model ID `muse-spark-1.3`. Recheck current model access, terms, and pricing before live use.
 
-## Local setup
+## Build
 
 ```sh
-npm install
+npm ci
 npm run build
+```
+
+Building does not require an API key and makes no Meta requests.
+
+## Native OpenClaw plugin
+
+The package registers `muse_spark_ask` as a native OpenClaw tool. Its manifest declares `plugins.entries.clawmuse-mcp.config.apiKey` as a SecretRef input; the resolved key is read only from the plugin runtime config and is never logged or returned. Keep the plugin disabled until the key is entered through OpenClaw's protected secret flow.
+
+After building, install a local checkout without enabling it:
+
+```sh
+openclaw plugins install --link --no-enable /absolute/path/to/ClawMuse_MCP
+```
+
+Example configuration after the plugin is installed and the credential exists in OpenClaw's Secret Store:
+
+```json5
+plugins: {
+  entries: {
+    "clawmuse-mcp": {
+      enabled: true,
+      config: {
+        apiKey: {
+          source: "store",
+          provider: "default",
+          id: "META_MODEL_API_KEY",
+        },
+        // Optional; defaults to muse-spark-1.3.
+        model: "muse-spark-1.3",
+      },
+    },
+  },
+}
+```
+
+The example contains only a SecretRef, not the credential itself. Enabling the plugin alone does not call Meta; a tool invocation does.
+
+## Standalone stdio MCP server
+
+```sh
 MODEL_API_KEY='your-key' npm start
 ```
 
-The key is read only from the process environment. Do not put it in this repository, MCP arguments, chat, or logs.
+For this legacy stdio mode, the key is read from the process environment. Do not put it in this repository, MCP arguments, chat, or logs. Direct `mcp.servers.*.env` configuration is separate from the native plugin's SecretRef contract.
 
 ## MCP tool
 
