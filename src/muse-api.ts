@@ -19,15 +19,20 @@ export async function askMuseSpark({ apiKey, message, context, model, signal }: 
   const userContent = context
     ? `Context (reference material):\n${context}\n\nRequest:\n${message}`
     : message;
-  const timeoutController = new AbortController();
   const requestController = new AbortController();
-  const abortRequest = () => requestController.abort(signal?.reason);
+  let abortSource: "caller" | "timeout" | undefined;
+  const abortRequest = () => {
+    if (requestController.signal.aborted) return;
+    abortSource = "caller";
+    requestController.abort(signal?.reason);
+  };
   let timeout: ReturnType<typeof setTimeout> | undefined;
 
   try {
     timeout = setTimeout(() => {
-      timeoutController.abort();
-      requestController.abort(timeoutController.signal.reason);
+      if (requestController.signal.aborted) return;
+      abortSource = "timeout";
+      requestController.abort();
     }, REQUEST_TIMEOUT_MS);
     if (signal) {
       if (signal.aborted) abortRequest();
@@ -73,11 +78,11 @@ export async function askMuseSpark({ apiKey, message, context, model, signal }: 
     }
     return reply;
   } catch (error) {
-    if (signal?.aborted) {
+    if (abortSource === "caller") {
       if (error instanceof Error) throw error;
       throw new DOMException("Muse Spark request was cancelled.", "AbortError");
     }
-    if (timeoutController.signal.aborted) {
+    if (abortSource === "timeout") {
       throw new Error("Muse Spark request timed out.");
     }
     throw error;
