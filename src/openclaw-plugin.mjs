@@ -41,7 +41,7 @@ export default defineToolPlugin({
         { reply: Type.String() },
         { additionalProperties: false },
       ),
-      execute: async ({ message, context }, config) => {
+      execute: async ({ message, context }, config, { signal }) => {
         const normalizedMessage = message.trim();
         if (!normalizedMessage) {
           throw new Error('message must not be empty.');
@@ -60,6 +60,7 @@ export default defineToolPlugin({
           message: normalizedMessage,
           context,
           model,
+          signal,
         });
         return { reply };
       },
