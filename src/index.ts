@@ -28,7 +28,7 @@ server.registerTool(
         .describe("Optional context for this single request; it is not stored by this server."),
     },
   },
-  async ({ message, context }) => {
+  async ({ message, context }, extra) => {
     const apiKey = process.env.MODEL_API_KEY?.trim();
     if (!apiKey) {
       return {
@@ -38,7 +38,13 @@ server.registerTool(
     }
 
     try {
-      const reply = await askMuseSpark({ apiKey, message, context, model: MODEL });
+      const reply = await askMuseSpark({
+        apiKey,
+        message,
+        context,
+        model: MODEL,
+        signal: extra.signal,
+      });
       return { content: [{ type: "text", text: reply }] };
     } catch (error) {
       const reason = error instanceof Error ? error.message : "unknown network error";
