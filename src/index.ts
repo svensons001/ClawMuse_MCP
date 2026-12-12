@@ -31,7 +31,7 @@ server.registerTool(
     },
   },
   async ({ message, context }) => {
-    const apiKey = process.env.MODEL_API_KEY;
+    const apiKey = process.env.MODEL_API_KEY?.trim();
     if (!apiKey) {
       return {
         isError: true,
