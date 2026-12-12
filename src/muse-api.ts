@@ -20,12 +20,20 @@ export async function askMuseSpark({ apiKey, message, context, model, signal }: 
     ? `Context (reference material):\n${context}\n\nRequest:\n${message}`
     : message;
   const timeoutController = new AbortController();
-  const timeout = setTimeout(() => timeoutController.abort(), REQUEST_TIMEOUT_MS);
-  const requestSignal = signal
-    ? AbortSignal.any([signal, timeoutController.signal])
-    : timeoutController.signal;
+  const requestController = new AbortController();
+  const abortRequest = () => requestController.abort(signal?.reason);
+  let timeout: ReturnType<typeof setTimeout> | undefined;
 
   try {
+    timeout = setTimeout(() => {
+      timeoutController.abort();
+      requestController.abort(timeoutController.signal.reason);
+    }, REQUEST_TIMEOUT_MS);
+    if (signal) {
+      if (signal.aborted) abortRequest();
+      else signal.addEventListener("abort", abortRequest, { once: true });
+    }
+
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {
@@ -49,7 +57,7 @@ export async function askMuseSpark({ apiKey, message, context, model, signal }: 
         max_tokens: MAX_OUTPUT_TOKENS,
         stream: false,
       }),
-      signal: requestSignal,
+      signal: requestController.signal,
     });
 
     if (!response.ok) {
@@ -74,7 +82,8 @@ export async function askMuseSpark({ apiKey, message, context, model, signal }: 
     }
     throw error;
   } finally {
-    clearTimeout(timeout);
+    if (timeout) clearTimeout(timeout);
+    signal?.removeEventListener("abort", abortRequest);
   }
 }
 
