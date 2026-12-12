@@ -7,9 +7,10 @@ export type MuseRequest = {
   message: string;
   context?: string;
   model: string;
+  signal?: AbortSignal;
 };
 
-export async function askMuseSpark({ apiKey, message, context, model }: MuseRequest): Promise<string> {
+export async function askMuseSpark({ apiKey, message, context, model, signal }: MuseRequest): Promise<string> {
   const credential = apiKey.trim();
   if (!credential) {
     throw new Error("MODEL_API_KEY is not configured.");
@@ -18,8 +19,11 @@ export async function askMuseSpark({ apiKey, message, context, model }: MuseRequ
   const userContent = context
     ? `Context (reference material):\n${context}\n\nRequest:\n${message}`
     : message;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeoutController = new AbortController();
+  const timeout = setTimeout(() => timeoutController.abort(), REQUEST_TIMEOUT_MS);
+  const requestSignal = signal
+    ? AbortSignal.any([signal, timeoutController.signal])
+    : timeoutController.signal;
 
   try {
     const response = await fetch(API_URL, {
@@ -45,7 +49,7 @@ export async function askMuseSpark({ apiKey, message, context, model }: MuseRequ
         max_tokens: MAX_OUTPUT_TOKENS,
         stream: false,
       }),
-      signal: controller.signal,
+      signal: requestSignal,
     });
 
     if (!response.ok) {
@@ -61,7 +65,11 @@ export async function askMuseSpark({ apiKey, message, context, model }: MuseRequ
     }
     return reply;
   } catch (error) {
-    if (error instanceof Error && error.name === "AbortError") {
+    if (signal?.aborted) {
+      if (error instanceof Error) throw error;
+      throw new DOMException("Muse Spark request was cancelled.", "AbortError");
+    }
+    if (timeoutController.signal.aborted) {
       throw new Error("Muse Spark request timed out.");
     }
     throw error;
