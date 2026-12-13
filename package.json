@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "MCP server exposing Meta Muse Spark as a request/response tool",
+  "description": "Native OpenClaw plugin and stdio MCP server for Meta Muse Spark",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -15,11 +15,31 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.2",
+    "typebox": "1.4.2",
     "zod": "^3.25.76"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.11.5"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/openclaw-plugin.mjs"
+    ],
+    "runtimeExtensions": [
+      "./dist/openclaw-plugin.mjs"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.11.5"
+    }
   }
 }
