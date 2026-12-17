@@ -91,7 +91,7 @@ The exact configuration location depends on the OpenClaw MCP host/version; verif
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE). Earlier versions remain subject to the licenses under which they were offered; this change does not revoke rights already granted.
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Earlier versions remain subject to the licenses under which they were offered; this change does not revoke rights already granted.
 
 ## Sources
 
