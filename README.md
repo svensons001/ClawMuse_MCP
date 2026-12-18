@@ -89,6 +89,8 @@ Register the built command as an MCP server in OpenClaw's MCP-capable configurat
 
 The exact configuration location depends on the OpenClaw MCP host/version; verify its schema before installation. Do not copy the example key placeholder into a committed config.
 
+Maintainers can inspect the repository's [Actions tab](https://github.com/svensons001/ClawMuse_MCP/actions) for Copilot dispatch workflow run status.
+
 ## License
 
 This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Earlier versions remain subject to the licenses under which they were offered; this change does not revoke rights already granted.
