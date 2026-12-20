@@ -1,5 +1,7 @@
 const API_URL = "https://api.meta.ai/v1/chat/completions";
-const MAX_OUTPUT_TOKENS = 1_024;
+// Muse Spark is a reasoning model: reasoning tokens share the output budget,
+// so a small cap can leave zero tokens for the visible answer (content: null).
+const MAX_OUTPUT_TOKENS = 8_192;
 const REQUEST_TIMEOUT_MS = 90_000;
 
 export type MuseRequest = {
@@ -72,9 +74,15 @@ export async function askMuseSpark({ apiKey, message, context, model, signal }: 
       );
     }
 
-    const reply = extractReply(await response.json());
+    const payload = await response.json();
+    const reply = extractReply(payload);
     if (!reply) {
-      throw new Error("Meta Model API response did not contain choices[0].message.content.");
+      const finish = (payload as { choices?: Array<{ finish_reason?: string }> })
+        ?.choices?.[0]?.finish_reason;
+      throw new Error(
+        "Meta Model API response did not contain choices[0].message.content" +
+          (finish ? ` (finish_reason: ${finish}).` : "."),
+      );
     }
     return reply;
   } catch (error) {
