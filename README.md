@@ -36,6 +36,10 @@ reply. The relay sees only endpoint metadata and opaque ciphertext. The phone
 must be paired, have Muse Bridge running, and have its user-enabled
 Accessibility service available while Meta AI is in the foreground.
 
+> **Complete installation guide:** the full end-to-end setup — relay server,
+> this plugin, the Muse app, APK build, pairing, and the live test — is
+> documented in [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
+
 Configure `plugins.entries.clawmuse-mcp.config.phoneBridge` with:
 
 - `relayUrl`: an externally reachable HTTPS URL
