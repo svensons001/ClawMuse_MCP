@@ -55,6 +55,113 @@
         "type": "string",
         "minLength": 1,
         "maxLength": 120
+      },
+      "phoneBridge": {
+        "type": "object",
+        "required": [
+          "relayUrl",
+          "relayToken",
+          "openclawPrivateKey",
+          "phonePeerId",
+          "phonePublicKey"
+        ],
+        "properties": {
+          "relayUrl": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "relayToken": {
+            "type": "object",
+            "required": [
+              "source",
+              "provider",
+              "id"
+            ],
+            "properties": {
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "env"
+                  },
+                  {
+                    "type": "string",
+                    "const": "file"
+                  },
+                  {
+                    "type": "string",
+                    "const": "exec"
+                  },
+                  {
+                    "type": "string",
+                    "const": "store"
+                  }
+                ]
+              },
+              "provider": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false
+          },
+          "openclawPrivateKey": {
+            "type": "object",
+            "required": [
+              "source",
+              "provider",
+              "id"
+            ],
+            "properties": {
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "env"
+                  },
+                  {
+                    "type": "string",
+                    "const": "file"
+                  },
+                  {
+                    "type": "string",
+                    "const": "exec"
+                  },
+                  {
+                    "type": "string",
+                    "const": "store"
+                  }
+                ]
+              },
+              "provider": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "additionalProperties": false
+          },
+          "phonePeerId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{24}$"
+          },
+          "phonePublicKey": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384
+          }
+        },
+        "additionalProperties": false
       }
     },
     "additionalProperties": false
@@ -65,13 +172,34 @@
         {
           "path": "apiKey",
           "expected": "string"
+        },
+        {
+          "path": "phoneBridge.relayToken",
+          "expected": "string"
+        },
+        {
+          "path": "phoneBridge.openclawPrivateKey",
+          "expected": "string"
         }
       ]
     }
   },
   "version": "0.1.0",
+  "uiHints": {
+    "phoneBridge.relayToken": {
+      "label": "Phone Relay Token",
+      "sensitive": true
+    },
+    "phoneBridge.openclawPrivateKey": {
+      "label": "OpenClaw Relay Private Key",
+      "sensitive": true
+    }
+  },
   "contracts": {
     "tools": [
+      "muse_phone_pairing_info",
+      "muse_phone_ask",
+      "muse_phone_inbox",
       "muse_spark_ask"
     ]
   }
