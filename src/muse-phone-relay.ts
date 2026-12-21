@@ -20,7 +20,7 @@ type Pending = {
   onAbort?: () => void;
 };
 
-const REQUEST_TTL_MS = 82_000;
+const REQUEST_TTL_MS = 150_000;
 const LONG_POLL_MS = 20_000;
 const MAX_PROMPT_CHARS = 8_000;
 const MAX_REPLY_CHARS = 24_000;

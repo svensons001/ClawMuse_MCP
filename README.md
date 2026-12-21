@@ -169,8 +169,12 @@ Maintainers can inspect the repository's [Actions tab](https://github.com/svenso
 
 ## License
 
-This project is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Earlier versions remain subject to the licenses under which they were offered; this change does not revoke rights already granted.
+Dual-licensed — choose either:
 
+- [PolyForm Noncommercial License 1.0.0](LICENSE) — free for noncommercial use; commercial use requires separate permission from the copyright holder.
+- [MIT License](LICENSE-MIT) — permissive alternative.
+
+Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
 ## Sources
 
 - [Meta Model API protocols](https://dev.meta.ai/docs/protocols)
