@@ -171,8 +171,8 @@ Maintainers can inspect the repository's [Actions tab](https://github.com/svenso
 
 Dual-licensed — choose either:
 
-- [PolyForm Noncommercial License 1.0.0](LICENSE) — free for noncommercial use; commercial use requires separate permission from the copyright holder.
-- [MIT License](LICENSE-MIT) — permissive alternative.
+MIT License - Copyright (c) 2026 Sven Hotzkow
+MIT License - Copyright (c) 2026 Sven Hotzkow
 
 Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
 ## Sources
@@ -183,4 +183,4 @@ Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
 
 ## Licensing
 
-Noncommercial use is permitted under the [PolyForm Noncommercial License 1.0.0](LICENSE). Commercial use requires a separate written license from Sven Hotzkow. See [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) for how to request one; commercial use is not authorized until approval is confirmed in writing.
+MIT License - Copyright (c) 2026 Sven Hotzkow
