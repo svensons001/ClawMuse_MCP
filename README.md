@@ -169,12 +169,10 @@ Maintainers can inspect the repository's [Actions tab](https://github.com/svenso
 
 ## License
 
-Dual-licensed — choose either:
-
-MIT License - Copyright (c) 2026 Sven Hotzkow
 MIT License - Copyright (c) 2026 Sven Hotzkow
 
-Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
+See [LICENSE](LICENSE) for the full text.
+
 ## Sources
 
 - [Meta Model API protocols](https://dev.meta.ai/docs/protocols)
